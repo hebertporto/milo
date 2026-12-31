@@ -15,25 +15,25 @@ On the Mac, the program is in the `Milo home` folder: `"$HOME/Milo home/milo" co
 
 ## With code
 
-**Personality.** The instructions to the model are in `pedirAgente`, in `server/agente.go`. Fixed lines are in `android/conversa/.../Falas.kt`.
+**Personality.** The instructions to the model are in `agentPrompt`, in `server/agent.go`. Fixed lines are in `android/conversation/.../Phrases.kt`.
 
-**Face.** Try it first in `demo/face.js`: `NEUTRAL` holds the shape and color, `MOOD` holds each mood. The same numbers live in `android/olhos/.../Humor.kt`.
+**Face.** Try it first in `demo/face.js`: `NEUTRAL` holds the shape and color, `MOOD` holds each mood. The same numbers live in `android/eyes/.../Mood.kt`.
 
 **A new tool on the computer** (home automation, a school menu, a bus schedule):
 
-1. In `server/agente.go`, add an entry next to `weather`: a name, a description of when to use it, the arguments and the function.
-2. Say what it does in `server/habilidades.go`, so he knows he can.
-3. Add a request to `server/agente_test.go`.
+1. In `server/agent.go`, add an entry next to `weather`: a name, a description of when to use it, the arguments and the function.
+2. Say what it does in `server/skills.go`, so he knows he can.
+3. Add a request to `server/agent_test.go`.
 
 The description matters most. Write when to use the tool, with the words people say at home.
 
-**A new tool on the phone.** Describe it in `android/conversa/src/main/resources/milo/ferramentas.json` and run it in `Conversa.kt`, where the others are.
+**A new tool on the phone.** Describe it in `android/conversation/src/main/resources/milo/tools.json` and run it in `Conversation.kt`, where the others are.
 
-**When to call.** The rules are in `android/conversa/.../DiaDaCasa.kt`, and the tests in `DiaDaCasaTest.kt` read like a list of situations. If you change the rules, change `demo/milo.js` too.
+**When to call.** The rules are in `android/conversation/.../HomeDay.kt`, and the tests in `HomeDayTest.kt` read like a list of situations. If you change the rules, change `demo/milo.js` too.
 
-**Another language.** Text is still spread over the code: `Ingles.kt`, `Falas.kt`, the instructions in `agente.go` and the site. The wake word also needs new training.
+**Another language.** Text is still spread over the code: `English.kt`, `Phrases.kt`, the instructions in `agent.go` and the site. The wake word also needs new training.
 
-**Another wake word.** `Detector.kt` runs openWakeWord's audio models and a small network on top, saved in `chamado-milo.bin`. The training scripts were experiments and are not here. To train your own, start from [openWakeWord](https://github.com/dscripka/openWakeWord) and read the file format in `Detector.kt`. Check the license of the models and of the audio you use.
+**Another wake word.** `Detector.kt` runs openWakeWord's audio models and a small network on top, saved in `wake-milo.bin`. The training scripts were experiments and are not here. To train your own, start from [openWakeWord](https://github.com/dscripka/openWakeWord) and read the file format in `Detector.kt`. Check the license of the models and of the audio you use.
 
 **Another computer.** The server also builds for Linux and Windows. What is Mac only: the installer, and the `milo.local` name. Elsewhere, start it with `milo serve` and type the address by hand on the phone and in the browser. I have not used it that way at home.
 
@@ -43,17 +43,17 @@ Android only updates an app signed with the same key. Create one and keep a copy
 
 ```sh
 cd android
-keytool -genkeypair -keystore robo.jks -alias milo -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -keystore milo.jks -alias milo -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Then create `android/assinatura.properties`:
+Then create `android/signing.properties`:
 
 ```properties
-arquivo=robo.jks
-apelido=milo
-senha=the password you chose
+storeFile=milo.jks
+keyAlias=milo
+password=the password you chose
 ```
 
 Git ignores both files. Never publish them.
 
-If you will distribute your own version, change `applicationId` in `android/app/build.gradle.kts` first.
+If you will distribute your own version, choose your own application id first: `./gradlew :app:assembleRelease -PmiloApplicationId=com.example.milo`.

@@ -1,4 +1,4 @@
-// Milo in this demo: the face, the reminders and the scripted talks. The reminder rules follow DiaDaCasa.kt.
+// Milo in this demo: the face, the reminders and the scripted talks. The reminder rules follow HomeDay.kt.
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const house = window.house = new House(), face = new Face($('#face'));
 const { min } = House, clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, 0)}`, ampm = m => `${clock(m)} ${m < 720 ? 'AM' : 'PM'}`;

@@ -8,10 +8,10 @@ The code of this repository is under the [MIT license](LICENSE). The files and s
 
 | File | From | Terms |
 | --- | --- | --- |
-| `android/voz/src/main/assets/chamado-mel.onnx`, `chamado-som.onnx` | [openWakeWord](https://github.com/dscripka/openWakeWord) (the embedding model started at Google, under Apache 2.0) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), see `LICENCA-openwakeword.txt` beside them |
-| `android/voz/src/main/assets/chamado-milo.bin`, `chamado-nome.bin` | Trained for this project on top of the models above, with synthetic voices (Piper), [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0), [Speech Commands](https://huggingface.co/datasets/google/speech_commands) (CC BY 4.0), [ESC-50](https://github.com/karolpiczak/ESC-50) (CC BY-NC 3.0) and [MS-SNSD](https://github.com/microsoft/MS-SNSD) noise | CC BY-NC-SA 4.0 |
-| `android/app/src/main/assets/sface.onnx` | SFace, [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | Apache 2.0, see `LICENCA-sface-e-opencv.txt` |
-| `android/app/src/main/assets/yunet.onnx` | YuNet, [libfacedetection.train](https://github.com/ShiqiYu/libfacedetection.train), through OpenCV Zoo | See `LICENCA-yunet.txt` |
+| `android/voice/src/main/assets/wake-mel.onnx`, `wake-sound.onnx` | [openWakeWord](https://github.com/dscripka/openWakeWord) (the embedding model started at Google, under Apache 2.0) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), see `LICENSE-openwakeword.txt` beside them |
+| `android/voice/src/main/assets/wake-milo.bin`, `wake-name.bin` | Trained for this project on top of the models above, with synthetic voices (Piper), [FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0), [Speech Commands](https://huggingface.co/datasets/google/speech_commands) (CC BY 4.0), [ESC-50](https://github.com/karolpiczak/ESC-50) (CC BY-NC 3.0) and [MS-SNSD](https://github.com/microsoft/MS-SNSD) noise | CC BY-NC-SA 4.0 |
+| `android/app/src/main/assets/sface.onnx` | SFace, [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | Apache 2.0, see `LICENSE-sface-and-opencv.txt` |
+| `android/app/src/main/assets/yunet.onnx` | YuNet, [libfacedetection.train](https://github.com/ShiqiYu/libfacedetection.train), through OpenCV Zoo | See `LICENSE-yunet.txt` |
 | `server/site/figtree.woff2` | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1, see `OFL-figtree.txt` |
 | `demo/fonts/geist.woff2` | [Geist](https://github.com/vercel/geist-font) | SIL OFL 1.1, see `OFL-geist.txt` |
 | `docs/images/source/hero-base.jpg` | Generated for this project with OpenAI image generation, through Codex | The phone in it is illustrative, not the real device |

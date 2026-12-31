@@ -22,9 +22,9 @@ camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "cam
 camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera" }
 camera-view = { module = "androidx.camera:camera-view", version.ref = "camera" }
 opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
-opencv-computador = { module = "org.openpnp:opencv", version = "4.9.0-0" }
+opencv-computer = { module = "org.openpnp:opencv", version = "4.9.0-0" }
 onnx = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnx" }
-onnx-computador = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnx" }
+onnx-computer = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnx" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }

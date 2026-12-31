@@ -6,7 +6,7 @@ local.properties
 .DS_Store
 # The signing key never goes into the repository.
 *.jks
-assinatura.properties
+signing.properties
 *.keystore
 *.apk
 # The server's data and builds.

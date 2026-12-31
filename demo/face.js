@@ -1,4 +1,4 @@
-// Milo's face, ported from Rosto.kt, Contorno.kt and PintorDoRosto.kt: same measures, springs and timings.
+// Milo's face, ported from Face.kt, Outline.kt and FacePainter.kt: same measures, springs and timings.
 const NEUTRAL = { upL: 1, upR: 1, loL: 1, loR: 1, tiltL: 0, tiltR: 0, shutL: 0, shutR: 0, sizeL: 1, sizeR: 1, curve: 0, pupil: 1, glow: 1, rot: 0, high: 0, mCurve: .28, mOpen: 0, mWide: 1, mTilt: 0, r: .42, g: .91, b: 1 };
 const SPRING = { upL: [5, .72], upR: [4.8, .72], loL: [4.5, .75], loR: [4.3, .75], tiltL: [4, .7], tiltR: [4, .7], shutL: [3.4, .9], shutR: [3.2, .9], sizeL: [3.6, .52], sizeR: [3.5, .52], curve: [4, .65], pupil: [2.8, .72], glow: [1.6, 1], rot: [1.8, .6], high: [2.2, .6], mCurve: [3.8, .6], mOpen: [9, .8], mWide: [4.2, .65], mTilt: [3, .65], r: [1.4, 1], g: [1.4, 1], b: [1.4, 1] };
 const MOOD = {

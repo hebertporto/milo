@@ -7,17 +7,18 @@ plugins {
 }
 
 // Fixed key, outside the repository. Without it, the machine's debug key is used.
-val assinatura = Properties().apply {
-    val arquivo = rootProject.file("assinatura.properties")
-    if (arquivo.exists()) arquivo.inputStream().use { load(it) }
+val signing = Properties().apply {
+    val file = rootProject.file("signing.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
-    namespace = "br.casa.robo"
+    namespace = "io.github.hebertporto.milo"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "br.casa.robo"
+        // Another build of your own can sit beside this one: -PmiloApplicationId=com.example.milo
+        applicationId = providers.gradleProperty("miloApplicationId").getOrElse("io.github.hebertporto.milo")
         minSdk = 29 // Galaxy S9 on Android 10
         targetSdk = 36
         versionCode = 31
@@ -26,11 +27,11 @@ android {
     }
 
     signingConfigs {
-        if (assinatura.isNotEmpty()) create("casa") {
-            storeFile = rootProject.file(assinatura.getProperty("arquivo"))
-            storePassword = assinatura.getProperty("senha")
-            keyAlias = assinatura.getProperty("apelido")
-            keyPassword = assinatura.getProperty("senha")
+        if (signing.isNotEmpty()) create("milo") {
+            storeFile = rootProject.file(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("password")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("password")
         }
     }
 
@@ -40,7 +41,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("casa") ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("milo") ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -58,14 +59,14 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 
 tasks.withType<Test>().configureEach {
     maxHeapSize = "2g"
-    for (p in listOf("previa", "fotos")) System.getProperty(p)?.let { systemProperty(p, it) }
+    for (p in listOf("preview", "photos")) System.getProperty(p)?.let { systemProperty(p, it) }
 }
 
 dependencies {
-    implementation(project(":olhos"))
-    implementation(project(":rostos"))
-    implementation(project(":conversa"))
-    implementation(project(":voz"))
+    implementation(project(":eyes"))
+    implementation(project(":faces"))
+    implementation(project(":conversation"))
+    implementation(project(":voice"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
@@ -78,5 +79,5 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     // The same OpenCV version, for the computer: tests real recognition, without the phone.
-    testImplementation(libs.opencv.computador)
+    testImplementation(libs.opencv.computer)
 }

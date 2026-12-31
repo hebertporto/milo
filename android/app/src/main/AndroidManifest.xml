@@ -2,12 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The camera is requested at the first enrollment, and the microphone at the first tap (voz module).
+    <!-- The camera is requested at the first enrollment, and the microphone at the first tap (voice module).
          Nothing it sees leaves the phone. A request's audio goes through Android's recognizer, which uses the network on its own. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Turn the screen on at wake-up time. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Android has a single permission for any network. The app only talks to the home computer: see CasaNaRede.kt. -->
+    <!-- Android has a single permission for any network. The app only talks to the home computer: see HomeClient.kt. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- To tell whether it is on Wi-Fi and online. It does not reveal the network's name or change anything. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -16,14 +16,14 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@mipmap/icone"
-        android:label="@string/nome_do_app"
+        android:icon="@mipmap/icon"
+        android:label="@string/app_name"
         android:supportsRtl="false"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Tema">
+        android:theme="@style/Theme.Milo">
 
         <activity
-            android:name=".RostoActivity"
+            android:name=".FaceActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale|locale|layoutDirection"
             android:exported="true"
             android:launchMode="singleTask"
@@ -37,18 +37,18 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".Despertar" android:exported="false" />
+        <receiver android:name=".WakeUp" android:exported="false" />
 
         <!-- Only adb calls it: DUMP is a system permission an ordinary app cannot have. -->
-        <receiver android:name=".ParearPeloCabo" android:exported="true" android:permission="android.permission.DUMP" />
+        <receiver android:name=".PairByCable" android:exported="true" android:permission="android.permission.DUMP" />
 
         <!-- Home screen: this is how Android opens the face at boot and returns to it after a crash.
              Off by default, so installing the app changes nothing on the phone. The panel's button turns it on and off. -->
         <activity-alias
-            android:name=".TelaInicial"
+            android:name=".HomeScreen"
             android:enabled="false"
             android:exported="true"
-            android:targetActivity=".RostoActivity">
+            android:targetActivity=".FaceActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />

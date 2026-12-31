@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "milo"
-include(":olhos", ":conversa", ":voz", ":rostos", ":app")
+include(":eyes", ":conversation", ":voice", ":faces", ":app")

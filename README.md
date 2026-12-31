@@ -114,19 +114,17 @@ Without a signing key of your own, the build uses your machine's debug key. That
 
 ```
 android/     the phone app (Kotlin, Compose)
-  olhos/     the face: springs, blinks, moods
-  rostos/    rules for recognizing people
-  conversa/  what he understands, decides and remembers, without Android
-  voz/       ears, voice and "Hey Milo"
-  app/       screens, camera and the connection with the computer
-server/      the program of the home computer (Go) and the family site
-  site/      the calendar, in plain HTML, CSS and JavaScript
-  mac/       installer
-demo/        the web demo
-docs/        architecture, customization, privacy, glossary
+  app/           screens, camera and the connection with the computer
+  conversation/  what he understands, decides and remembers, without Android
+  eyes/          the face: springs, blinks, moods
+  faces/         rules for recognizing people
+  voice/         ears, voice and "Hey Milo"
+server/          the program of the home computer (Go) and the family site
+  site/          the calendar, in plain HTML, CSS and JavaScript
+  mac/           installer
+demo/            the web demo
+docs/            architecture, customization, privacy
 ```
-
-Milo was born in a Portuguese-speaking house, so names in the code are in Portuguese. Comments, screens and commands are in English, and the [glossary](docs/glossary.md) translates the names that matter.
 
 ## What comes next
 
