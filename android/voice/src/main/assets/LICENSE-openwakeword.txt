@@ -1,7 +1,7 @@
-As redes chamado-mel.onnx e chamado-som.onnx vêm do openWakeWord 0.6.0 (https://github.com/dscripka/openWakeWord).
-A chamado-som.onnx é a "speech_embedding" do Google (https://tfhub.dev/google/speech_embedding/1), Apache 2.0.
-O projeto diz que o código é Apache 2.0 e que os modelos de frases prontas são CC BY-NC-SA 4.0. Nenhuma frase pronta é usada aqui.
-Uso particular, em casa. Antes de qualquer uso comercial, confira as licenças destas redes e das vozes do treino.
+wake-mel.onnx and wake-sound.onnx come from openWakeWord 0.6.0 (https://github.com/dscripka/openWakeWord).
+wake-sound.onnx is Google's "speech_embedding" (https://tfhub.dev/google/speech_embedding/1), Apache 2.0.
+The project states that its code is Apache 2.0 and that its pre-trained models are CC BY-NC-SA 4.0. None of its ready-made wake phrases is used here.
+Milo treats these files as non-commercial (CC BY-NC-SA 4.0). Before any commercial use, check the licenses of these networks and of the training voices.
 
                                  Apache License
                            Version 2.0, January 2004
