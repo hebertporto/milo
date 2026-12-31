@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Meet Milo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try Milo in the browser: an old phone with a face that helps a family remember things.">
+<meta name="theme-color" content="#a6dcf8">
+<link rel="icon" href="../server/site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head><body>
+<header>
+  <h1>Meet Milo</h1>
+  <p>An old phone that lives in the kitchen and helps the family remember things. Talk to him, or let the morning start.</p>
+</header>
+<main>
+  <section class="phone" aria-label="Milo, the phone">
+    <div class="screen" id="screen">
+      <canvas id="face" role="img" aria-label="Milo's face"></canvas>
+      <div class="clock" id="clock"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="btns" id="btns"></div>
+    </div>
+  </section>
+  <section class="right">
+    <div class="talk">
+      <h2>Say something</h2>
+      <div class="chips" id="chips"></div>
+      <ol class="trace" id="trace" aria-live="polite" aria-label="What happens behind the scenes"></ol>
+    </div>
+    <div class="browser">
+      <div class="addr"><i></i><i></i><i></i><span>milo.local</span><b id="time"></b><button id="next" class="go">Skip to 7:00 AM</button></div>
+      <iframe id="family" src="family.html" title="The family site"></iframe>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>What is real here:</strong> the face, the family site and the reminder rules follow the real project. <strong>What is not:</strong> the family is made up, the answers to the buttons are scripted, and no AI model, microphone or camera runs in this page.</p>
+  <label><input type="checkbox" id="voice"> Let the browser read Milo's lines aloud</label>
+</footer>
+<script src="face.js"></script>
+<script src="house.js"></script>
+<script src="milo.js"></script>
+</body></html>

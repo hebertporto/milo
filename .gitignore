@@ -1,0 +1,23 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# The signing key never goes into the repository.
+*.jks
+assinatura.properties
+*.keystore
+*.apk
+# The server's data and builds.
+*.db
+*.db-shm
+*.db-wal
+server/milo
+server/mac/milo-*
+__pycache__/
+node_modules/
+
+# fonts and output of the Blender scene
+docs/images/source/blender/fonts/
+docs/images/source/data-flow-base.png

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Milo's family site (demo)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../server/site/style.css">
+</head><body>
+<div class="site" id="site"></div>
+<!-- The real family site (server/site), talking to the made-up house of the page around it. -->
+<script>
+if (parent === window || !parent.house) location.replace('index.html');
+else window.fetch = (url, options) => parent.house.fetch(url, options);
+</script>
+<script src="../server/site/app.js"></script>
+</body></html>
